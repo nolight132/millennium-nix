@@ -5,7 +5,7 @@ release for x86_64-linux, including its 32-bit components. No C++, Rust or
 TypeScript compilation is needed.
 
 The archive's SHA-256 is pinned. Packaging sets Nix library paths and ELF
-interpreters, then checks all six binaries with the matching 32/64-bit loaders.
+interpreters, then checks all nine binaries with the matching 32/64-bit loaders.
 
 ## Build
 

@@ -21,12 +21,15 @@ let
   millenniumEnv = {
     # consumed by millennium internally.
     MILLENNIUM_RUNTIME_PATH = "${millennium}/lib/libmillennium_x86.so";
+    # The SteamRT3 client's bootstrap reads this before the x86 path.
+    MILLENNIUM_RUNTIME_PATH_X64 = "${millennium}/lib/libmillennium_x64.so";
   };
 
   millenniumProfile = ''
-    mkdir -p "$HOME/.local/share/Steam/ubuntu12_32" "$HOME/.local/share/Steam/ubuntu12_64"
+    mkdir -p "$HOME/.local/share/Steam/ubuntu12_32" "$HOME/.local/share/Steam/ubuntu12_64" "$HOME/.local/share/Steam/steamrt64"
     ln -sf ${millennium}/lib/libmillennium_bootstrap_x86.so "$HOME/.local/share/Steam/ubuntu12_32/libXtst.so.6"
     ln -sf ${millennium}/lib/libmillennium_bootstrap_hhx64.so "$HOME/.local/share/Steam/ubuntu12_64/libXtst.so.6"
+    ln -sf ${millennium}/lib/libmillennium_bootstrap_x64.so "$HOME/.local/share/Steam/steamrt64/libXtst.so.6"
 
     # Match DISTRO_NIX behavior: the flake manages updates to the read-only
     # package. Preserve the user's themes, plugins and all other preferences.
