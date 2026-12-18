@@ -46,11 +46,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "millennium-bin";
-  version = "3.6.3";
+  version = "3.7.0";
 
   src = fetchurl {
     url = "https://github.com/SteamClientHomebrew/Millennium/releases/download/v${finalAttrs.version}/millennium-v${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-nZpfhEjPkvRjTW6km1JjQJFXzM9baKj/EOliyNflLCg=";
+    hash = "sha256-4l1WenutidExsen0Ef6eOOiAGZvEVJ8s+3pz3ktcvnw=";
   };
 
   sourceRoot = ".";
